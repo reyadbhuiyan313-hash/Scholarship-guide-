@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বিশ্বের সেরা Scholarship গাইড | Textile & Masters</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3f;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --accent4: #f7971e;
+    --accent5: #0096ff;
+    --text: #e8e8f0;
+    --muted: #7a7a99;
+    --gold: #ffd700;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Hind Siliguri', sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 80px 20px 60px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108,99,255,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(255,101,132,0.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(108,99,255,0.15);
+    border: 1px solid rgba(108,99,255,0.4);
+    color: #a29bfe;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    font-family: 'Hind Siliguri', sans-serif;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #fff 0%, #a29bfe 50%, #fd79a8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto 40px;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 20px;
+  }
+
+  /* Container */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Section title */
+  .section-header {
+    padding: 56px 0 32px;
+    text-align: center;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .section-header p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* Scholarship Cards */
+  .scholarship-grid {
+    display: grid;
+    gap: 24px;
+    padding-bottom: 20px;
+  }
+
+  .s-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .s-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .s-card-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .s-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .s-title-block { flex: 1; }
+
+  .s-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .s-country {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .s-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .tag-full { background: rgba(67,233,123,0.15); color: #43e97b; border: 1px solid rgba(67,233,123,0.3); }
+  .tag-partial { background: rgba(247,151,30,0.15); color: #f7971e; border: 1px solid rgba(247,151,30,0.3); }
+
+  .s-body {
+    padding: 20px 24px 24px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .info-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .info-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .info-val {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .criteria-title {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .criteria-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .criteria-list li {
+    font-size: 13.5px;
+    color: var(--text);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .criteria-list li::before {
+    content: '✓';
+    color: var(--accent3);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .s-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(108,99,255,0.12);
+    border: 1px solid rgba(108,99,255,0.35);
+    color: #a29bfe;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .s-link:hover {
+    background: rgba(108,99,255,0.25);
+    color: #fff;
+  }
+
+  .accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  /* Color themes per card */
+  .c1 .accent-bar { background: linear-gradient(90deg, #6c63ff, #a29bfe); }
+  .c1 .s-icon { background: rgba(108,99,255,0.15); }
+
+  .c2 .accent-bar { background: linear-gradient(90deg, #f7971e, #ffd200); }
+  .c2 .s-icon { background: rgba(247,151,30,0.15); }
+
+  .c3 .accent-bar { background: linear-gradient(90deg, #43e97b, #38f9d7); }
+  .c3 .s-icon { background: rgba(67,233,123,0.15); }
+
+  .c4 .accent-bar { background: linear-gradient(90deg, #fd79a8, #e84393); }
+  .c4 .s-icon { background: rgba(253,121,168,0.15); }
+
+  .c5 .accent-bar { background: linear-gradient(90deg, #0096ff, #00d2ff); }
+  .c5 .s-icon { background: rgba(0,150,255,0.15); }
+
+  .c6 .accent-bar { background: linear-gradient(90deg, #ffd700, #ffaa00); }
+  .c6 .s-icon { background: rgba(255,215,0,0.15); }
+
+  .c7 .accent-bar { background: linear-gradient(90deg, #ff6b6b, #ee0979); }
+  .c7 .s-icon { background: rgba(255,107,107,0.15); }
+
+  /* Tips section */
+  .tips-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 48px;
+  }
+
+  .tips-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .tip-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .tip-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 32px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  footer span { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .s-card-top { flex-wrap: wrap; }
+    .stats-row { gap: 24px; }
+    .info-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">🧵 Bangladesh Textile Insights — Global Scholarship Guide 2026</div>
+  <h1>বিশ্বের সেরা Scholarship<br>একটি গাইডে</h1>
+  <p class="hero-sub">Masters পড়তে চান EU বা বিশ্বের যেকোনো প্রান্তে? এখানে আছে সেরা Scholarship-গুলোর সম্পূর্ণ তথ্য।</p>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">৭+</div>
+      <div class="stat-label">Major Scholarship</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">৩০+</div>
+      <div class="stat-label">দেশ কভার</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">১০০%</div>
+      <div class="stat-label">Authentic Sources</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="container">
+
+  <div class="section-header">
+    <h2>🎓 Scholarship সমূহ</h2>
+    <p>প্রতিটি scholarship-এর criteria, সুবিধা ও official link সহ</p>
+  </div>
+
+  <div class="scholarship-grid">
+
+    <!-- 1. Erasmus Mundus WE-TEAM -->
+    <div class="s-card c1">
+      <div class="accent-bar"></div>
+      <div class="s-card-top">
+        <div class="s-icon">🇪🇺</div>
+        <div class="s-title-block">
+          <div class="s-name">Erasmus Mundus — WE-TEAM</div>
+          <div class="s-country">🌍 Belgium · Spain · Sweden · France · Japan</div>
+        </div>
+        <span class="s-tag tag-full">Fully Funded</span>
+      </div>
+      <div class="s-body">
+        <div class="info-grid">
+          <div class="info-item"><div class="info-label">বিষয়</div><div class="info-val">Textile Engineering</div></div>
+          <div class="info-item"><div class="info-label">Stipend</div><div class="info-val">€১,৪০০/মাস</div></div>
+          <div class="info-item"><div class="info-label">Duration</div><div class="info-val">২ বছর</div></div>
+          <div class="info-item"><div class="info-label">Deadline</div><div class="info-val">জানুয়ারি (প্রতি বছর)</div></div>
+        </div>
+        <div class="criteria-title">আবেদনের যোগ্যতা</div>
+        <ul class="criteria-list">
+          <li>Engineering বা Science-এ Bachelor's ডিগ্রি থাকতে হবে</li>
+          <li>IELTS / TOEFL বা ইংরেজি দক্ষতার প্রমাণ</li>
+          <li>Textile / Material Science সংশ্লিষ্ট background থাকলে অগ্রাধিকার</li>
+          <li>Motivation Letter ও Reference Letter প্রয়োজন</li>
+          <li>প্রথম semester Ghent University (Belgium)-তে, পরে Spain, Sweden বা Japan</li>
+        </ul>
+        <a class="s-link" href="https://we-team.education" target="_blank">🔗 we-team.education →</a>
+      </div>
+    </div>
+
+    <!-- 2. DAAD -->
+    <div class="s-card c2">
+      <div class="accent-bar"></div>
+      <div class="s-card-top">
+        <div class="s-icon">🇩🇪</div>
+        <div class="s-title-block">
+          <div class="s-name">DAAD Scholarship</div>
+          <div class="s-country">🌍 Germany — বিশ্বের বৃহত্তম Academic Exchange Program</div>
+        </div>
+        <span class="s-tag tag-full">Fully Funded</span>
+      </div>
+      <div class="s-body">
+        <div class="info-grid">
+          <div class="info-item"><div class="info-label">বিষয়</div><div class="info-val">সব বিষয় (Textile সহ)</div></div>
+          <div class="info-item"><div class="info-label">Stipend</div><div class="info-val">€৯৯২/মাস</div></div>
+          <div class="info-item"><div class="info-label">Duration</div><div class="info-val">১২–২৪ মাস</div></div>
+          <div class="info-item"><div class="info-label">Programs</div><div class="info-val">৮৬টিরও বেশি</div></div>
+        </div>
+        <div class="criteria-title">আবেদনের যোগ্যতা</div>
+        <ul class="criteria-list">
+          <li>Bachelor's ডিগ্রি — শেষ হওয়ার ৬ বছরের মধ্যে</li>
+          <li>CGPA ন্যূনতম ৭৫% বা সমতুল্য</li>
+          <li>কিছু প্রোগ্রামে ২+ বছর কাজের অভিজ্ঞতা প্রয়োজন (EPOS)</li>
+          <li>জার্মান বা ইংরেজি ভাষায় দক্ষতা (প্রোগ্রাম অনুযায়ী)</li>
+          <li>Germany-তে ১৫ মাসের বেশি আগে থেকে না থাকা</li>
+        </ul>
+        <a class="s-link" href="https://www.daad.de/en/study-and-research-in-germany/scholarships/" target="_blank">🔗 daad.de/en →</a>
+      </div>
+    </div>
+
+    <!-- 3. Swedish Institute -->
+    <div class="s-card c3">
+      <div class="accent-bar"></div>
+      <div class="s-card-top">
+        <div class="s-icon">🇸🇪</div>
+        <div class="s-title-block">
+          <div class="s-name">Swedish Institute Scholarship (SISGP)</div>
+          <div class="s-country">🌍 Sweden — University of Borås-সহ সব বিশ্ববিদ্যালয়</div>
+        </div>
+        <span class="s-tag tag-full">Fully Funded</span>
+      </div>
+      <div class="s-body">
+        <div class="info-grid">
+          <div class="info-item"><div class="info-label">বিষয়</div><div class="info-val">Textile, Engineering ও আরো</div></div>
+          <div class="info-item"><div class="info-label">Stipend</div><div class="info-val">SEK ১২,০০০/মাস</div></div>
+          <div class="info-item"><div class="info-label">Travel Grant</div><div class="info-val">SEK ১৫,০০০</div></div>
+          <div class="info-item"><div class="info-label">Deadline</div><div class="info-val">ফেব্রুয়ারি ২০২৬</div></div>
+        </div>
+        <div class="criteria-title">আবেদনের যোগ্যতা</div>
+        <ul class="criteria-list">
+          <li>Eligible দেশের নাগরিক হতে হবে (Bangladesh অন্তর্ভুক্ত)</li>
+          <li>কমপক্ষে ৩,০০০ ঘণ্টার কাজের অভিজ্ঞতা থাকতে হবে</li>
+          <li>Leadership অভিজ্ঞতা (চাকরি বা সামাজিক কাজে)</li>
+          <li>Swedish university-তে eligible Masters program-এ ভর্তির আবেদন করতে হবে</li>
+          <li>EU/EEA নাগরিক নন এবং Sweden-এ ২+ বছর বাস করেননি</li>
+        </ul>
+        <a class="s-link" href="https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/" target="_blank">🔗 si.se →</a>
+      </div>
+    </div>
+
+    <!-- 4. Erasmus Mundus General -->
+    <div class="s-card c4">
+      <div class="accent-bar"></div>
+      <div class="s-card-top">
+        <div class="s-icon">⭐</div>
+        <div class="s-title-block">
+          <div class="s-name">Erasmus Mundus Joint Master (EMJM)</div>
+          <div class="s-country">🌍 ১৫০+ ইউরোপীয় বিশ্ববিদ্যালয় — সব বিষয়</div>
+        </div>
+        <span class="s-tag tag-full">Fully Funded</span>
+      </div>
+      <div class="s-body">
+        <div class="info-grid">
+          <div class="info-item"><div class="info-label">বিষয়</div><div class="info-val">সব বিষয়</div></div>
+          <div class="info-item"><div class="info-label">Stipend</div><div class="info-val">€১,৪০০/মাস</div></div>
+          <div class="info-item"><div class="info-label">মোট (২ বছর)</div><div class="info-val">~€৩৩,৬০০</div></div>
+          <div class="info-item"><div class="info-label">Deadline</div><div class="info-val">অক্টো–জানুয়ারি</div></div>
+        </div>
+        <div class="criteria-title">আবেদনের যোগ্যতা</div>
+        <ul class="criteria-list">
+          <li>বিশ্বের যেকোনো দেশের শিক্ষার্থী আবেদন করতে পারবেন</li>
+          <li>স্নাতক ডিগ্রি থাকতে হবে (পছন্দের বিষয়ে)</li>
+          <li>IELTS / TOEFL বা সমতুল্য ইংরেজি সার্টিফিকেট</li>
+          <li>প্রতিটি program-এর নিজস্ব আলাদা criteria আছে</li>
+          <li>Motivation Letter ও Academic Reference প্রয়োজন</li>
+        </ul>
+        <a class="s-link" href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank">🔗 Erasmus Catalogue →</a>
+      </div>
+    </div>
+
+    <!-- 5. Gates Cambridge -->
+    <div class="s-card c5">
+      <div class="accent-bar"></div>
+      <div class="s-card-top">
+        <div class="s-icon">🇬🇧</div>
+        <div class="s-title-block">
+          <div class="s-name">Gates Cambridge Scholarship</div>
+          <div class="s-country">🌍 UK — University of Cambridge</div>
+        </div>
+        <span class="s-tag tag-full">Fully Funded</span>
+      </div>
+      <div class="s-body">
+        <div class="info-grid">
+          <div class="info-item"><div class="info-label">বিষয়</div><div class="info-val">Cambridge-এর সব বিষয়</div></div>
+          <div class="info-item"><div class="info-label">Stipend</div><div class="info-val">£২১,০০০/বছর</div></div>
+          <div class="info-item"><div class="info-label">Seats</div><div class="info-val">~৮০টি/বছর</div></div>
+          <div class="info-item"><div class="info-label">Deadline</div><div class="info-val">ডিসেম্বর/জানুয়ারি</div></div>
+        </div>
+        <div class="criteria-title">আবেদনের যোগ্যতা</div>
+        <ul class="criteria-list">
+          <li>UK ছাড়া বিশ্বের যেকোনো দেশের নাগরিক</li>
+          <li>Cambridge University-তে postgraduate program-এ ভর্তির আবেদন করতে হবে</li>
+          <li>অসাধারণ academic record আবশ্যক</li>
+          <li>Leadership ও সমাজে অবদানের প্রমাণ</li>
+          <li>Tuition, stipend, airfare, visa সব cover হয়</li>
+        </ul>
+        <a class="s-link" href="https://www.gatescambridge.org/apply/" target="_blank">🔗 gatescambridge.org →</a>
+      </div>
+    </div>
+
+    <!-- 6. Chevening -->
+    <div class="s-card c6">
+      <div class="accent-bar"></div>
+      <div class="s-card-top">
+        <div class="s-icon">🇬🇧</div>
+        <div class="s-title-block">
+          <div class="s-name">Chevening Scholarship</div>
+          <div class="s-country">🌍 UK — যেকোনো UK বিশ্ববিদ্যালয়</div>
+        </div>
+        <span class="s-tag tag-full">Fully Funded</span>
+      </div>
+      <div class="s-body">
+        <div class="info-grid">
+          <div class="info-item"><div class="info-label">বিষয়</div><div class="info-val">সব বিষয় (Masters)</div></div>
+          <div class="info-item"><div class="info-label">Funding</div><div class="info-val">Tuition + Living</div></div>
+          <div class="info-item"><div class="info-label">Duration</div><div class="info-val">১ বছর</div></div>
+          <div class="info-item"><div class="info-label">Deadline</div><div class="info-val">আগস্ট ২০২৬</div></div>
+        </div>
+        <div class="criteria-title">আবেদনের যোগ্যতা</div>
+        <ul class="criteria-list">
+          <li>বাংলাদেশ-সহ Chevening-eligible দেশের নাগরিক</li>
+          <li>কমপক্ষে ২ বছরের কাজের অভিজ্ঞতা আবশ্যক</li>
+          <li>স্নাতক ডিগ্রি থাকতে হবে</li>
+          <li>IELTS ন্যূনতম ৬.৫ (বেশিরভাগ program-এ)</li>
+          <li>UK-তে পড়াশোনা শেষে দেশে ফেরার প্রতিশ্রুতি দিতে হয়</li>
+        </ul>
+        <a class="s-link" href="https://www.chevening.org/apply/" target="_blank">🔗 chevening.org →</a>
+      </div>
+    </div>
+
+    <!-- 7. Commonwealth -->
+    <div class="s-card c7">
+      <div class="accent-bar"></div>
+      <div class="s-card-top">
+        <div class="s-icon">🌐</div>
+        <div class="s-title-block">
+          <div class="s-name">Commonwealth Scholarship</div>
+          <div class="s-country">🌍 UK — Commonwealth দেশগুলোর জন্য</div>
+        </div>
+        <span class="s-tag tag-full">Fully Funded</span>
+      </div>
+      <div class="s-body">
+        <div class="info-grid">
+          <div class="info-item"><div class="info-label">বিষয়</div><div class="info-val">সব বিষয়</div></div>
+          <div class="info-item"><div class="info-label">Funding</div><div class="info-val">Tuition + Stipend</div></div>
+          <div class="info-item"><div class="info-label">Duration</div><div class="info-val">১–২ বছর</div></div>
+          <div class="info-item"><div class="info-label">Deadline</div><div class="info-val">মার্চ ২০২৬</div></div>
+        </div>
+        <div class="criteria-title">আবেদনের যোগ্যতা</div>
+        <ul class="criteria-list">
+          <li>Commonwealth দেশের নাগরিক (Bangladesh যোগ্য)</li>
+          <li>স্নাতক ডিগ্রিতে ভালো ফলাফল আবশ্যক</li>
+          <li>উন্নয়নমূলক কাজে অবদানের আগ্রহ থাকতে হবে</li>
+          <li>আর্থিক সচ্ছলতা নেই এমন শিক্ষার্থীদের অগ্রাধিকার</li>
+          <li>Distance Learning option-ও রয়েছে</li>
+        </ul>
+        <a class="s-link" href="https://cscuk.fcdo.gov.uk/apply/" target="_blank">🔗 cscuk.fcdo.gov.uk →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tips -->
+  <div class="section-header">
+    <h2>💡 আবেদনের আগে যা জানতে হবে</h2>
+    <p>এই বিষয়গুলো মাথায় রাখলে সাফল্যের সম্ভাবনা অনেক বাড়বে</p>
+  </div>
+
+  <div class="tips-section">
+    <h3>🚀 Pro Tips for Bangladeshi Applicants</h3>
+    <div class="tip-grid">
+      <div class="tip-item"><div class="tip-icon">📝</div><div>Motivation Letter-এ আপনার দেশের Textile industry-তে অবদানের স্বপ্নের কথা লিখুন — এটি বিচারকদের মনে দাগ ফেলে।</div></div>
+      <div class="tip-item"><div class="tip-icon">📅</div><div>Deadline-এর ৩ মাস আগে থেকে প্রস্তুতি শুরু করুন। সব document আগে থেকে গুছিয়ে রাখুন।</div></div>
+      <div class="tip-item"><div class="tip-icon">🎓</div><div>IELTS ৬.৫+ নিশ্চিত করুন। কিছু program-এ ৭.০ বা তার বেশি প্রয়োজন হতে পারে।</div></div>
+      <div class="tip-item"><div class="tip-icon">🔗</div><div>LinkedIn profile পরিষ্কার রাখুন ও আন্তর্জাতিক Textile professional-দের সাথে যোগাযোগ করুন।</div></div>
+      <div class="tip-item"><div class="tip-icon">📃</div><div>Reference Letter বিশ্ববিদ্যালয়ের professor বা industry expert থেকে নিন — যিনি ইংরেজিতে সুন্দরভাবে লিখতে পারবেন।</div></div>
+      <div class="tip-item"><div class="tip-icon">🌍</div><div>একসাথে ২-৩টি scholarship-এ আবেদন করুন। একটি না পেলে অন্যটি পাওয়ার সম্ভাবনা থাকবে।</div></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p style="font-size:18px; font-weight:700; color:#a29bfe; margin-bottom:6px;">🧵 Bangladesh Textile Insights</p>
+  <p>তথ্য সংগ্রহ: Official Scholarship Websites থেকে | আপডেট: <span>জুন ২০২৬</span></p>
+  <p style="margin-top:6px">সবসময় official website যাচাই করে আবেদন করুন। তথ্য পরিবর্তন হতে পারে।</p>
+</footer>
+
+</body>
+</html>
